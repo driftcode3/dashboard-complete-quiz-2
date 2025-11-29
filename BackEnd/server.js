@@ -28,6 +28,8 @@ app.use("/api/admin", adminMiddleware, adminRoutes);
 app.use("/api/admin", adminMiddleware, adminStats);
 app.use("/api/customers", custRoute);
 app.use("/api/orders", orderRoute);
+app.use("/api/products", require("./routes/products"));
+
 
 // User Protected Route
 app.get("/api/user/profile", authMiddleware, (req, res) => { res.json({ message: "User Profile Access", user: req.user }); });
