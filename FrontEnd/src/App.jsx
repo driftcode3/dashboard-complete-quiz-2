@@ -31,6 +31,11 @@ import ViewOrders from "./pages/Orders/ViewOrders";
 import AddOrder from "./pages/Orders/AddOrder";
 import UpdateOrder from "./pages/Orders/UpdateOrder";
 
+// Products CRUD
+import ViewProducts from "./pages/Products/ViewProducts";
+import AddProduct from "./pages/Products/AddProduct";
+import UpdateProduct from "./pages/Products/UpdateProducts";
+
 function App() {
   return (
     <BrowserRouter>
@@ -126,6 +131,35 @@ function App() {
             </ProtectedRoute>
           }
         />
+
+        {/* Products CRUD (Admin Only) */}
+<Route
+  path="/admin/products"
+  element={
+    <ProtectedRoute role="admin">
+      <ViewProducts />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/products/add"
+  element={
+    <ProtectedRoute role="admin">
+      <AddProduct />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/products/update/:id"
+  element={
+    <ProtectedRoute role="admin">
+      <UpdateProduct />
+    </ProtectedRoute>
+  }
+/>
+
 
         {/* Fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />
